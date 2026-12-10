@@ -46,12 +46,25 @@ export interface Experience {
   technologies: string[];
 }
 
+export interface Certificate {
+  title: string;
+  issuer: string;
+  program: string;
+  period: string;
+  description: string;
+  skills: string[];
+  icon: string;
+  credentialUrl?: string;
+  image?: string;
+}
+
 export interface PortfolioData {
   hero: {
     name: string;
     subtitle: string;
     title: string;
     description: string;
+    photo?: string;
   };
   stats: {
     years: number;

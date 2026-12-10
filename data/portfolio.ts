@@ -1,4 +1,4 @@
-import { PortfolioData, SkillCategory, Project, SocialLink } from '@/types';
+import { PortfolioData, SkillCategory, Project, Certificate, SocialLink } from '@/types';
 
 export const portfolioData: PortfolioData = {
   hero: {
@@ -6,6 +6,7 @@ export const portfolioData: PortfolioData = {
     subtitle: 'Available for Full-Time & High-Impact Projects',
     title: 'Software Engineer & Full-Stack Architect',
     description: 'Membangun platform web dan aplikasi mobile berkinerja tinggi, terukur (scalable), dan elegan secara visual dengan standar industri global.',
+    photo: '/images/profile.jpg',
   },
   stats: {
     years: 3,
@@ -153,11 +154,37 @@ export const projectsData: Project[] = [
   },
 ];
 
+export const certificatesData: Certificate[] = [
+  {
+    title: 'Studi Independen Bersertifikat (SIB)',
+    issuer: 'Kampus Merdeka',
+    program: 'Full-Stack Web Development',
+    period: 'Angkatan 7 · 2024',
+    description:
+      'Menyelesaikan program Studi Independen Bersertifikat selama satu semester dengan learning path Full-Stack Web Development, mencakup pengembangan front-end, back-end, basis data, hingga proyek akhir kolaboratif bersama mitra industri.',
+    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'REST API', 'Database'],
+    icon: 'fas fa-graduation-cap',
+    credentialUrl: '#',
+  },
+  {
+    title: 'Junior Web Programmer',
+    issuer: 'Sertifikasi Platform Online',
+    program: 'Web Development',
+    period: '2024',
+    description:
+      'Sertifikasi kompetensi Junior Web Programmer yang mencakup dasar-dasar pemrograman web, logika pemrograman, pengembangan antarmuka, serta praktik terbaik dalam membangun aplikasi web modern.',
+    skills: ['HTML5', 'CSS3', 'JavaScript', 'Git', 'Web Design'],
+    icon: 'fas fa-code',
+    credentialUrl: '#',
+  },
+];
+
 export const navLinks = [
   { name: 'Beranda', href: '#home' },
   { name: 'Tentang', href: '#about' },
   { name: 'Pengalaman', href: '#experience' },
   { name: 'Keahlian', href: '#skills' },
   { name: 'Proyek', href: '#projects' },
+  { name: 'Sertifikat', href: '#certificates' },
   { name: 'Kontak', href: '#contact' },
 ];

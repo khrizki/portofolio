@@ -1,12 +1,14 @@
 'use client';
 
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
 import { useCounter } from '@/hooks/useGSAP';
 import Button from '@/components/ui/Button';
 
 export default function About() {
-  const { about, stats } = portfolioData;
+  const { about, hero, stats } = portfolioData;
+  const [photoError, setPhotoError] = useState(false);
   const years = useCounter(stats.years);
   const projects = useCounter(stats.projects);
   const clients = useCounter(stats.clients);
@@ -71,19 +73,47 @@ export default function About() {
               />
 
               {/* Glass Card Container */}
-              <div className="surface-card group relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-3xl p-6 shadow-2xl backdrop-blur-xl">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-500">
-                  <i className="fas fa-terminal" />
-                </div>
+              <div className="surface-card group relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-3xl shadow-2xl backdrop-blur-xl">
+                {hero.photo && !photoError ? (
+                  <>
+                    {/* Profile Photo */}
+                    <img
+                      src={hero.photo}
+                      alt={`Foto profil ${hero.name}`}
+                      onError={() => setPhotoError(true)}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
 
-                <div className="text-center">
-                  <span className="text-text-primary font-bold text-lg block">
-                    {portfolioData.hero.name}
-                  </span>
-                  <span className="text-text-muted text-xs font-mono">
-                    {about.role}
-                  </span>
-                </div>
+                    {/* Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/35 to-transparent" />
+
+                    {/* Name & Role */}
+                    <div className="relative mt-auto w-full p-6 text-center">
+                      <span className="font-bold text-lg block text-white drop-shadow-lg">
+                        {hero.name}
+                      </span>
+                      <span className="text-xs font-mono text-white/75">
+                        {about.role}
+                      </span>
+                    </div>
+                  </>
+                ) : (
+                  <div className="p-6">
+                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-500">
+                      <i className="fas fa-terminal" />
+                    </div>
+
+                    <div className="text-center">
+                      <span className="text-text-primary font-bold text-lg block">
+                        {portfolioData.hero.name}
+                      </span>
+                      <span className="text-text-muted text-xs font-mono">
+                        {about.role}
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
 
               {/* Floating Badge 1 - Left Top */}

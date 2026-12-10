@@ -9,6 +9,13 @@ export default function Hero() {
   const { hero, stats } = portfolioData;
   const [activeTab, setActiveTab] = useState<'code' | 'terminal' | 'arch'>('code');
   const [copied, setCopied] = useState(false);
+  const [photoError, setPhotoError] = useState(false);
+  const initials = hero.name
+    .split(' ')
+    .map((word) => word[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
 
   const codeSnippet = `const engineer = {
   name: "${hero.name}",
@@ -87,6 +94,41 @@ export default function Hero() {
               </div>
             </motion.div>
 
+            {/* Profile Photo & Greeting */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="flex items-center gap-5"
+            >
+              {/* Photo with gradient ring & glow */}
+              <div className="relative shrink-0">
+                <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-emerald-400 opacity-60 blur-md" />
+                {hero.photo && !photoError ? (
+                  <motion.img
+                    src={hero.photo}
+                    alt={`Foto profil ${hero.name}`}
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    onError={() => setPhotoError(true)}
+                    className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full border-4 border-background-primary/80 object-cover shadow-xl"
+                  />
+                ) : (
+                  <div className="relative grid h-20 w-20 sm:h-24 sm:w-24 place-items-center rounded-full border-4 border-background-primary/80 bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-400 font-mono text-2xl sm:text-3xl font-extrabold text-white shadow-xl">
+                    {initials}
+                  </div>
+                )}
+                {/* Online Status Dot */}
+                <span className="absolute bottom-1 right-1 h-5 w-5 rounded-full border-[3px] border-background-primary bg-emerald-400" />
+              </div>
+
+              <div className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-indigo-400">
+                <span className="h-0.5 w-8 bg-indigo-500" />
+                Hello, I am
+              </div>
+            </motion.div>
+
             {/* Typography Title */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -94,10 +136,6 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
               className="space-y-3"
             >
-              <div className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-indigo-400">
-                <span className="h-0.5 w-8 bg-indigo-500" />
-                Hello, I am
-              </div>
               <h1 className="text-[clamp(3.2rem,7.5vw,5.8rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-text-primary">
                 <span className="gradient-text">
                   {hero.name}
