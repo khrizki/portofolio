@@ -32,11 +32,11 @@ module.exports = {
         error: 'var(--error)',
       },
       fontFamily: {
-        sans: ['Manrope', 'system-ui', 'sans-serif'],
-        mono: ['DM Mono', 'monospace'],
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px rgba(99, 102, 241, 0.15)',
+        glow: '0 0 0 1px rgba(59, 130, 246, 0.18), 0 6px 24px rgba(59, 130, 246, 0.1)',
       },
       animation: {
         morph: 'morph 8s ease-in-out infinite',
@@ -55,7 +55,7 @@ module.exports = {
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-to-br': 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+        'gradient-to-br': 'linear-gradient(135deg, #2563eb 0%, #0ea5e9 100%)',
       },
     },
   },

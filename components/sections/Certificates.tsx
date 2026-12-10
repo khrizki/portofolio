@@ -30,11 +30,11 @@ function CertificateCard({ certificate, index }: CertificateCardProps) {
           />
         ) : (
           <>
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/30 via-purple-500/15 to-emerald-400/20" />
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-500/25 via-sky-500/15 to-emerald-400/10" />
             <div className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.14)_1px,transparent_1px)] [background-size:24px_24px]" />
-            <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full bg-indigo-400/30 blur-3xl transition-transform duration-700 group-hover:scale-125" />
+            <div className="absolute -right-8 -top-10 h-40 w-40 rounded-full bg-blue-400/20 blur-3xl transition-transform duration-700 group-hover:scale-125" />
             <div className="absolute inset-0 grid place-items-center">
-              <div className="grid h-20 w-20 place-items-center rounded-3xl border border-white/20 bg-gradient-to-br from-indigo-400/25 to-emerald-300/20 text-indigo-100 shadow-lg backdrop-blur-md transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
+              <div className="grid h-20 w-20 place-items-center rounded-3xl border border-dashed border-accent-primary/40 bg-gradient-to-br from-blue-400/20 to-cyan-300/15 text-accent-primary shadow-lg backdrop-blur-md transition-transform duration-500 group-hover:rotate-6 group-hover:scale-110">
                 <i className={`${certificate.icon} text-3xl`} />
               </div>
             </div>
@@ -61,13 +61,13 @@ function CertificateCard({ certificate, index }: CertificateCardProps) {
           {certificate.title}
         </h3>
 
-        <div className="mt-2 space-y-1 text-sm">
-          <div className="flex items-center gap-2 text-text-secondary font-medium">
-            <i className="fas fa-building text-xs text-purple-400" />
+        <div className="mt-2 space-y-1.5">
+          <div className="flex items-center gap-2 font-mono text-xs text-text-secondary">
+            <i className="fas fa-building text-[10px] text-accent-tertiary" />
             <span>{certificate.issuer}</span>
           </div>
-          <div className="flex items-center gap-2 text-text-muted">
-            <i className="fas fa-book-open text-xs text-indigo-400" />
+          <div className="flex items-center gap-2 font-mono text-xs text-text-muted">
+            <i className="fas fa-book-open text-[10px] text-accent-primary" />
             <span>{certificate.program}</span>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function Certificates() {
     <section id="certificates" className="section-shell relative py-28 bg-background-primary overflow-hidden">
       {/* Background FX */}
       <div className="absolute inset-0 pointer-events-none -z-10">
-        <div className="absolute top-1/4 left-10 w-96 h-96 bg-indigo-600/10 rounded-full blur-[140px]" />
+        <div className="absolute top-1/4 left-10 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px]" />
         <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-500/10 rounded-full blur-[140px]" />
         <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:4rem_4rem]" />
       </div>

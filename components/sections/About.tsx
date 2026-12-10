@@ -17,8 +17,8 @@ export default function About() {
     <section id="about" className="section-shell relative py-28 bg-background-secondary">
       {/* Background Lighting & FX */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-1/3 -left-20 w-[450px] h-[450px] bg-purple-600/15 rounded-full blur-[140px]" />
-        <div className="absolute bottom-10 right-0 w-[400px] h-[400px] bg-indigo-600/15 rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 -left-20 w-[450px] h-[450px] bg-sky-500/10 rounded-full blur-[140px]" />
+        <div className="absolute bottom-10 right-0 w-[400px] h-[400px] bg-blue-600/10 rounded-full blur-[140px]" />
         <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:4rem_4rem]" />
       </div>
 
@@ -34,7 +34,7 @@ export default function About() {
         >
           {/* Badge */}
           <div className="eyebrow">
-            <i className="fas fa-user-circle text-xs text-purple-400" />
+            <i className="fas fa-user-circle text-xs text-accent-primary" />
             <span>Biography</span>
           </div>
 
@@ -61,7 +61,7 @@ export default function About() {
               
               {/* Morphing Background Aura */}
               <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-purple-600 to-indigo-600 opacity-60 blur-xl"
+                className="absolute inset-0 bg-gradient-to-br from-blue-500 to-cyan-400 opacity-30 blur-xl"
                 animate={{
                   borderRadius: [
                     '30% 70% 70% 30% / 30% 30% 70% 70%',
@@ -100,7 +100,7 @@ export default function About() {
                   </>
                 ) : (
                   <div className="p-6">
-                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-purple-500/30 flex items-center justify-center text-purple-400 text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-500">
+                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-accent-primary/10 border border-dashed border-accent-primary/40 flex items-center justify-center text-accent-primary text-5xl sm:text-6xl mb-4 group-hover:scale-110 transition-transform duration-500">
                       <i className="fas fa-terminal" />
                     </div>
 
@@ -120,9 +120,9 @@ export default function About() {
               <motion.div
                 animate={{ y: [0, -8, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="absolute -top-4 -left-4 px-3.5 py-2 rounded-xl bg-background-card/90 border border-white/10 shadow-lg backdrop-blur-md flex items-center gap-2 text-xs font-medium text-purple-300"
+                className="absolute -top-4 -left-4 px-3.5 py-2 rounded-xl bg-background-card/90 border border-border shadow-sm backdrop-blur-md flex items-center gap-2 text-xs font-medium text-accent-tertiary font-mono"
               >
-                <i className="fas fa-code text-purple-400" />
+                <i className="fas fa-code text-accent-tertiary" />
                 <span>Clean Code</span>
               </motion.div>
 
@@ -180,7 +180,7 @@ export default function About() {
               <div className="surface-card rounded-2xl p-4 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent-primary hover:shadow-glow">
                 <span
                   ref={years.elementRef}
-                  className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400"
+                  className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold font-mono text-accent-primary"
                 >
                   {years.count}+
                 </span>
@@ -193,7 +193,7 @@ export default function About() {
               <div className="surface-card rounded-2xl p-4 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent-primary hover:shadow-glow">
                 <span
                   ref={projects.elementRef}
-                  className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400"
+                  className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold font-mono text-accent-primary"
                 >
                   {projects.count}+
                 </span>
@@ -206,7 +206,7 @@ export default function About() {
               <div className="surface-card rounded-2xl p-4 text-center backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-accent-primary hover:shadow-glow">
                 <span
                   ref={clients.elementRef}
-                  className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-400"
+                  className="block text-3xl sm:text-4xl lg:text-5xl font-extrabold font-mono text-accent-primary"
                 >
                   {clients.count}+
                 </span>
@@ -227,7 +227,7 @@ export default function About() {
               <Button
                 variant="outline"
                 icon={<i className="fas fa-download transition-transform group-hover:translate-y-0.5" />}
-                className="shadow-sm hover:border-purple-500/50 hover:bg-purple-500/10"
+                className="shadow-sm hover:border-accent-primary/50 hover:bg-accent-primary/10"
               >
                 Download CV
               </Button>

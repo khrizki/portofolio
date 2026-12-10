@@ -63,8 +63,8 @@ export default function Skills() {
     <section id="skills" className="section-shell relative py-28 bg-background-primary">
       {/* Background Lighting / Ambient Glow */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-purple-600/15 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-indigo-600/15 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-500/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px]" />
         <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#hsl(var(--accent-primary))_1px,transparent_1px)] [background-size:16px_16px]" />
       </div>
 
@@ -80,7 +80,7 @@ export default function Skills() {
         >
           {/* Badge */}
           <div className="eyebrow">
-            <i className="fas fa-code text-xs text-purple-400" />
+            <i className="fas fa-code text-xs text-accent-tertiary" />
             <span>Tech Stack & Competencies</span>
           </div>
 

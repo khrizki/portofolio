@@ -75,11 +75,11 @@ export default function Navbar() {
             className="group inline-flex items-center gap-3 text-text-primary"
             aria-label="Khairul Rizky Portfolio Home"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-400 font-mono text-sm font-extrabold text-white shadow-lg shadow-indigo-500/25 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-accent-primary to-accent-tertiary font-mono text-sm font-extrabold text-white shadow-lg shadow-blue-500/25 transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
               KR
             </span>
             <div className="flex flex-col">
-              <span className="font-bold text-sm sm:text-base tracking-tight text-text-primary group-hover:text-indigo-400 transition-colors">
+              <span className="font-bold text-sm sm:text-base tracking-tight text-text-primary group-hover:text-accent-primary transition-colors">
                 Khairul Rizky
               </span>
               <span className="text-[10px] font-mono font-medium text-emerald-400 flex items-center gap-1.5">
@@ -105,7 +105,7 @@ export default function Navbar() {
                   {isActive && (
                     <motion.span
                       layoutId="activeNavBackground"
-                      className="absolute inset-0 rounded-full bg-indigo-500/20 border border-indigo-500/40"
+                      className="absolute inset-0 rounded-full bg-accent-primary/20 border border-accent-primary/40"
                       transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                     />
                   )}
@@ -120,7 +120,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={(e) => handleNavClick(e, '#contact')}
-              className="relative group overflow-hidden rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 px-4 py-2 text-xs font-bold text-white shadow-md transition-all duration-300 hover:shadow-indigo-500/30 hover:-translate-y-0.5 active:translate-y-0"
+              className="relative group overflow-hidden rounded-xl bg-gradient-to-r from-accent-primary to-accent-tertiary px-4 py-2 text-xs font-bold text-white shadow-md transition-all duration-300 hover:shadow-blue-500/30 hover:-translate-y-0.5 active:translate-y-0"
             >
               <span className="relative z-10 flex items-center gap-1.5">
                 <i className="fas fa-paper-plane text-[10px]" />
@@ -176,12 +176,12 @@ export default function Navbar() {
                       onClick={(e) => handleNavClick(e, link.href)}
                       className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-all ${
                         isActive
-                          ? 'bg-indigo-500/15 text-indigo-400 border border-indigo-500/30'
+                          ? 'bg-accent-primary/15 text-accent-primary border border-accent-primary/30'
                           : 'text-text-secondary hover:bg-white/5 hover:text-text-primary'
                       }`}
                     >
                       <span>{link.name}</span>
-                      {isActive && <i className="fas fa-chevron-right text-xs text-indigo-400" />}
+                      {isActive && <i className="fas fa-chevron-right text-xs text-accent-primary" />}
                     </a>
                   </li>
                 );

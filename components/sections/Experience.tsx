@@ -10,103 +10,111 @@ export default function Experience() {
 
   return (
     <section id="experience" className="section-shell relative py-28 bg-background-primary overflow-hidden">
-      {/* Background FX */}
-      <div className="absolute inset-0 pointer-events-none -z-10">
-        <div className="absolute top-1/4 right-10 w-96 h-96 bg-accent-primary/10 rounded-full blur-[140px]" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-purple-600/10 rounded-full blur-[140px]" />
-        <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:4rem_4rem]" />
-      </div>
-
       <div className="max-w-7xl mx-auto px-6">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-16 flex flex-col items-center space-y-4 text-center sm:mb-20"
-        >
-          <div className="eyebrow">
-            <i className="fas fa-briefcase text-xs text-accent-primary" />
-            <span>Career Path</span>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+
+          {/* Kiri — Ringkasan (sticky) */}
+          <div className="lg:col-span-4">
+            <div className="lg:sticky lg:top-32">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="space-y-5"
+              >
+                <div className="eyebrow">
+                  <i className="fas fa-code-commit text-[10px]" />
+                  <span>Changelog</span>
+                </div>
+
+                <h2 className="section-heading">
+                  Catatan <span className="gradient-text">Rilis</span> Karir
+                </h2>
+
+                <p className="section-copy">
+                  Perjalanan profesional versi demi versi — setiap entri berarti peningkatan tanggung jawab, cakupan sistem, dan dampak terhadap bisnis.
+                </p>
+
+                <div className="rounded-xl border border-dashed border-border bg-background-card/60 p-4 font-mono text-[11px] leading-relaxed text-text-muted">
+                  <div className="mb-1 uppercase tracking-[0.14em] text-accent-primary">releases</div>
+                  {experience.map((item) => (
+                    <div key={item.period} className="flex justify-between gap-3 py-0.5">
+                      <span className="text-text-secondary">{item.role.split(' ')[0].toLowerCase()}</span>
+                      <span>{item.period}</span>
+                    </div>
+                  ))}
+                  <div className="mt-1 flex justify-between border-t border-border pt-2 text-accent-secondary">
+                    <span>status</span>
+                    <span>stable · maintained</span>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
           </div>
 
-          <h2 className="section-heading">
-            Pengalaman <span className="gradient-text">Profesional</span>
-          </h2>
+          {/* Kanan — Entri Changelog */}
+          <div className="relative lg:col-span-8">
+            {/* Garis aturan vertikal */}
+            <div className="absolute left-[7px] top-2 bottom-2 w-px bg-border" />
 
-          <p className="section-copy max-w-2xl">
-            Jejak langkah perjalanan karir sebagai Software Engineer dalam merancang dan mengembangkan solusi teknologi.
-          </p>
-        </motion.div>
-
-        {/* Timeline Container */}
-        <div className="relative max-w-4xl mx-auto">
-          {/* Vertical Line */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2 hidden md:block" />
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-white/10 md:hidden" />
-
-          <div className="space-y-12">
-            {experience.map((item, index) => {
-              const isEven = index % 2 === 0;
-              return (
+            <div className="space-y-8">
+              {experience.map((item, index) => (
                 <motion.div
                   key={index}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.15 }}
-                  className={`relative flex flex-col md:flex-row items-start ${
-                    isEven ? 'md:flex-row-reverse' : ''
-                  } gap-8`}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  className="relative pl-10"
                 >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-accent-primary border-4 border-background-primary shadow-[0_0_15px_rgba(99,102,241,0.5)] z-10 mt-1.5 hidden md:block" />
-                  <div className="absolute left-6 -translate-x-1/2 w-4 h-4 rounded-full bg-accent-primary border-4 border-background-primary shadow-[0_0_15px_rgba(99,102,241,0.5)] z-10 mt-1.5 md:hidden" />
+                  {/* Penanda commit */}
+                  <span className="absolute left-0 top-2 grid h-[15px] w-[15px] place-items-center rounded-full border-2 border-accent-primary bg-background-primary">
+                    <span className="h-1 w-1 rounded-full bg-accent-primary" />
+                  </span>
 
-                  {/* Content Card */}
-                  <div className="w-full md:w-1/2 pl-12 md:pl-0 md:px-8">
-                    <div className="surface-card group relative rounded-3xl p-6 sm:p-8 backdrop-blur-xl border border-white/10 hover:border-accent-primary/50 transition-all duration-300 hover:shadow-glow">
-                      
-                      {/* Period Badge */}
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-primary/10 border border-accent-primary/20 text-accent-primary text-xs font-mono font-semibold mb-4">
-                        <i className="far fa-calendar-alt text-[10px]" />
-                        <span>{item.period}</span>
-                      </div>
+                  <div className="surface-card group rounded-2xl p-6 sm:p-7">
+                    {/* Baris meta ala git log */}
+                    <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px]">
+                      <span className="inline-flex items-center gap-1.5 rounded-md border border-accent-primary/30 bg-accent-primary/10 px-2.5 py-1 font-semibold text-accent-primary">
+                        <i className="fas fa-tag text-[9px]" />
+                        {item.period}
+                      </span>
+                      <span className="text-text-muted">
+                        feat: {item.role.toLowerCase()}
+                      </span>
+                    </div>
 
-                      <h3 className="text-xl font-bold text-text-primary group-hover:text-accent-primary transition-colors">
-                        {item.role}
-                      </h3>
+                    <h3 className="text-xl font-bold tracking-[-0.02em] text-text-primary group-hover:text-accent-primary transition-colors">
+                      {item.role}
+                    </h3>
 
-                      <div className="text-text-muted text-sm font-medium mb-4 flex items-center gap-2">
-                        <i className="fas fa-building text-xs text-purple-400" />
-                        <span>{item.company}</span>
-                      </div>
+                    <div className="mt-1.5 mb-4 flex items-center gap-2 font-mono text-xs font-medium text-text-secondary">
+                      <i className="fas fa-building text-[10px] text-accent-tertiary" />
+                      <span>@ {item.company}</span>
+                    </div>
 
-                      <p className="text-text-secondary text-sm leading-relaxed mb-6">
-                        {item.description}
-                      </p>
+                    <p className="border-l-2 border-border pl-4 text-sm leading-relaxed text-text-secondary">
+                      {item.description}
+                    </p>
 
-                      {/* Tech stack badges */}
-                      <div className="flex flex-wrap gap-2 pt-2 border-t border-white/5">
-                        {item.technologies.map((tech, techIdx) => (
-                          <span
-                            key={techIdx}
-                            className="px-2.5 py-1 rounded-lg bg-background-card border border-white/10 text-xs font-mono text-text-muted"
-                          >
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-
+                    <div className="mt-5 flex flex-wrap gap-2 border-t border-border pt-4">
+                      {item.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-md border border-border bg-background-tertiary/50 px-2.5 py-1 font-mono text-[10px] font-medium text-text-muted"
+                        >
+                          {tech}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </motion.div>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
 
+        </div>
       </div>
     </section>
   );

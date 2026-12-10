@@ -8,6 +8,7 @@ import Preloader from '../components/layout/Preloader';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import BackToTop from '../components/ui/BackToTop';
+import ScrollProgress from '../components/ui/ScrollProgress';
 import { initAOS } from '../lib/utils';
 
 export default function LayoutClient({
@@ -80,6 +81,8 @@ export default function LayoutClient({
 
   return (
     <ThemeProvider>
+      <ScrollProgress />
+
       <AnimatePresence>
         {isLoading && <Preloader />}
       </AnimatePresence>

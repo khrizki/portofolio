@@ -1,15 +1,17 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { portfolioData } from '~/data/portfolio';
 import Button from '@/components/ui/Button';
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export default function Hero() {
-  const { hero, stats } = portfolioData;
-  const [activeTab, setActiveTab] = useState<'code' | 'terminal' | 'arch'>('code');
-  const [copied, setCopied] = useState(false);
+  const { hero, stats, contact, social } = portfolioData;
   const [photoError, setPhotoError] = useState(false);
+  const [now, setNow] = useState<Date | null>(null);
+
   const initials = hero.name
     .split(' ')
     .map((word) => word[0])
@@ -17,423 +19,268 @@ export default function Hero() {
     .slice(0, 2)
     .toUpperCase();
 
-  const codeSnippet = `const engineer = {
-  name: "${hero.name}",
-  role: "${hero.title}",
-  coreStack: ["React", "Next.js", "TypeScript", "Node.js", "Docker"],
-  philosophy: "Clean code, high scalability, and seamless user experience",
-  status: "Available for full-time & high-impact projects"
-};`;
+  // Jam hidup — hanya di client agar hydration tetap konsisten
+  useEffect(() => {
+    setNow(new Date());
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
 
-  const handleCopyCode = async () => {
-    try {
-      await navigator.clipboard.writeText(codeSnippet);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (error) {
-      console.error('Gagal menyalin kode:', error);
-    }
-  };
+  const clock = now
+    ? now.toLocaleTimeString('id-ID', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    : '--:--:--';
 
   const techStack = [
-    { name: 'React / Next.js', icon: 'fab fa-react', color: 'text-cyan-400' },
+    { name: 'React / Next.js', icon: 'fab fa-react', color: 'text-sky-400' },
     { name: 'TypeScript', icon: 'fab fa-js', color: 'text-blue-400' },
-    { name: 'Tailwind CSS', icon: 'fab fa-css3-alt', color: 'text-teal-300' },
+    { name: 'Tailwind CSS', icon: 'fab fa-css3-alt', color: 'text-cyan-400' },
     { name: 'Node.js', icon: 'fab fa-node-js', color: 'text-emerald-400' },
-    { name: 'PostgreSQL', icon: 'fas fa-database', color: 'text-indigo-400' },
+    { name: 'PostgreSQL', icon: 'fas fa-database', color: 'text-blue-400' },
     { name: 'Docker', icon: 'fab fa-docker', color: 'text-sky-400' },
     { name: 'AWS Cloud', icon: 'fas fa-cloud', color: 'text-amber-400' },
   ];
 
+  const systemRows = [
+    { label: 'status', value: 'online & working', live: true },
+    { label: 'waktu lokal', value: clock, mono: true },
+    { label: 'zona waktu', value: 'UTC+7 · WIB', mono: true },
+    { label: 'lokasi', value: contact.location.split('(')[0].trim() },
+    { label: 'fokus', value: 'Aplikasi web realtime & design system' },
+    { label: 'koordinat', value: '0.95°S · 100.35°E', mono: true },
+  ];
+
   return (
     <section id="home" className="section-shell relative flex min-h-screen items-center bg-background-primary pb-20 pt-28 lg:pt-36">
-      {/* Dynamic Ambient Background Glows */}
-      <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <motion.div
-          className="absolute -left-20 -top-20 h-[32rem] w-[32rem] rounded-full bg-indigo-600/20 blur-[140px]"
-          animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
-          transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute right-0 top-1/4 h-[35rem] w-[35rem] rounded-full bg-emerald-500/15 blur-[160px]"
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.5, 0.3, 0.5] }}
-          transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-        />
-        <motion.div
-          className="absolute bottom-10 left-1/3 h-[28rem] w-[28rem] rounded-full bg-sky-500/15 blur-[130px]"
-          animate={{ scale: [1, 1.25, 1], opacity: [0.3, 0.6, 0.3] }}
-          transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      </div>
-
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-6">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
-          
-          {/* Left Hero Content (7 Columns) */}
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+
+          {/* Kiri — Ringkasan Profil */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.8 }}
-            className="space-y-8 lg:col-span-7 lg:pr-8"
+            transition={{ duration: 0.7 }}
+            className="space-y-8 lg:col-span-7 lg:pr-10"
           >
-            {/* Status Badge */}
+            {/* Foto & Sapaan */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex"
-            >
-              <div className="eyebrow">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
-                </span>
-                <span className="font-semibold text-text-primary">
-                  {hero.subtitle}
-                </span>
-              </div>
-            </motion.div>
-
-            {/* Profile Photo & Greeting */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
               className="flex items-center gap-5"
             >
-              {/* Photo with gradient ring & glow */}
               <div className="relative shrink-0">
-                <div className="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-indigo-500 via-purple-500 to-emerald-400 opacity-60 blur-md" />
+                <div className="absolute -inset-1 rounded-full border border-dashed border-accent-primary/40" />
                 {hero.photo && !photoError ? (
                   <motion.img
                     src={hero.photo}
                     alt={`Foto profil ${hero.name}`}
-                    initial={{ scale: 0.8, opacity: 0 }}
+                    initial={{ scale: 0.85, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
                     onError={() => setPhotoError(true)}
-                    className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full border-4 border-background-primary/80 object-cover shadow-xl"
+                    className="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full border border-border object-cover shadow-sm"
                   />
                 ) : (
-                  <div className="relative grid h-20 w-20 sm:h-24 sm:w-24 place-items-center rounded-full border-4 border-background-primary/80 bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-400 font-mono text-2xl sm:text-3xl font-extrabold text-white shadow-xl">
+                  <div className="relative grid h-20 w-20 sm:h-24 sm:w-24 place-items-center rounded-full border border-border bg-background-tertiary font-mono text-2xl sm:text-3xl font-bold text-accent-primary">
                     {initials}
                   </div>
                 )}
-                {/* Online Status Dot */}
-                <span className="absolute bottom-1 right-1 h-5 w-5 rounded-full border-[3px] border-background-primary bg-emerald-400" />
+                <span className="absolute bottom-0.5 right-0.5 h-4 w-4 rounded-full border-2 border-background-primary bg-accent-secondary" />
               </div>
 
-              <div className="flex items-center gap-3 text-sm font-bold uppercase tracking-widest text-indigo-400">
-                <span className="h-0.5 w-8 bg-indigo-500" />
-                Hello, I am
+              <div className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent-primary">
+                <span className="mr-2 inline-block h-1.5 w-1.5 animate-blink bg-accent-secondary align-middle" />
+                {hero.subtitle}
               </div>
             </motion.div>
 
-            {/* Typography Title */}
+            {/* Judul Editorial */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
               className="space-y-3"
             >
-              <h1 className="text-[clamp(3.2rem,7.5vw,5.8rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-text-primary">
-                <span className="gradient-text">
-                  {hero.name}
-                </span>
+              <h1 className="text-[clamp(2.8rem,6.5vw,4.6rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-text-primary">
+                {hero.name}
+                <span className="text-accent-primary">.</span>
               </h1>
-              <p className="text-xl sm:text-2xl font-bold tracking-tight text-text-secondary pt-1">
-                {hero.title}
+              <p className="text-lg sm:text-xl font-bold tracking-tight text-text-primary pt-1">
+                {hero.title.split('&')[0]}
+                {hero.title.includes('&') && (
+                  <span className="text-text-secondary font-semibold">
+                    &amp; {hero.title.split('&')[1]}
+                  </span>
+                )}
               </p>
             </motion.div>
 
-            {/* Description */}
+            {/* Narasi */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-xl text-base sm:text-lg font-normal leading-relaxed text-text-secondary"
+              transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
+              className="max-w-xl border-l-2 border-accent-primary/40 pl-5 text-base sm:text-lg font-normal leading-relaxed text-text-secondary"
             >
               {hero.description}
             </motion.p>
 
-            {/* Value Highlights */}
+            {/* CTA */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap gap-2.5"
-            >
-              {[
-                'Arsitektur Kode Bersih',
-                'Performa & SEO Tinggi',
-                'Interaksi & UI/UX Presisi',
-                'Siap Kolaborasi Remote/Fulltime',
-              ].map((value) => (
-                <span
-                  key={value}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-background-card/80 px-3.5 py-1.5 text-xs font-semibold text-text-secondary shadow-sm"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                  {value}
-                </span>
-              ))}
-            </motion.div>
-
-            {/* CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center gap-4 pt-2"
+              transition={{ duration: 0.6, delay: 0.25, ease: EASE }}
+              className="flex flex-wrap items-center gap-4"
             >
               <Button href="#projects" icon={<i className="fas fa-arrow-right" />}>
-                Lihat Proyek
+                Baca Studi Kasus
               </Button>
               <Button variant="secondary" href="#contact" icon={<i className="fas fa-paper-plane text-xs" />}>
                 Hubungi Saya
               </Button>
             </motion.div>
 
-            {/* Social Links & Key Metrics */}
+            {/* Metadata & Sosial */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-wrap items-center justify-between gap-6 pt-4 border-t border-white/10"
+              transition={{ duration: 0.6, delay: 0.3, ease: EASE }}
+              className="flex flex-wrap items-center justify-between gap-6 border-t border-border pt-5"
             >
-              {/* Social Icons */}
               <div className="flex items-center gap-3">
-                <span className="text-xs uppercase font-bold tracking-widest text-text-muted mr-1">
-                  Connect:
-                </span>
-                {[
-                  { icon: 'fab fa-github', href: 'https://github.com/khrizki', label: 'GitHub' },
-                  { icon: 'fab fa-linkedin', href: 'https://www.linkedin.com/in/khairul-rizki-6a0540323/', label: 'LinkedIn' },
-                  { icon: 'fas fa-envelope', href: 'mailto:khrizki95@gmail.com', label: 'Email' },
-                ].map((social) => (
+                {social.map((item) => (
                   <motion.a
-                    key={social.label}
-                    href={social.href}
+                    key={item.name}
+                    href={item.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={social.label}
-                    whileHover={{ y: -3, scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-background-card/80 text-text-secondary transition-all hover:border-indigo-500 hover:bg-indigo-500 hover:text-white hover:shadow-indigo-500/25 shadow-sm"
+                    aria-label={item.label}
+                    whileHover={{ y: -2 }}
+                    className="grid h-10 w-10 place-items-center rounded-xl border border-border bg-background-card text-text-secondary transition-colors hover:border-accent-primary hover:text-accent-primary"
                   >
-                    <i className={`${social.icon} text-base`} />
+                    <i className={`${item.icon} text-base`} />
                   </motion.a>
                 ))}
               </div>
 
-              {/* Quick Stat Pill */}
-              <div className="flex items-center gap-6 text-xs font-semibold text-text-secondary">
+              <div className="flex items-center gap-6 font-mono text-xs font-semibold text-text-secondary">
                 <div>
-                  <span className="text-lg font-extrabold text-text-primary block leading-none">{stats.years}+ Thn</span>
-                  <span className="text-[10px] text-text-muted">Pengalaman</span>
+                  <span className="text-lg font-bold text-text-primary block leading-none">{stats.years}+ Thn</span>
+                  <span className="text-[10px] uppercase tracking-widest text-text-muted">Pengalaman</span>
                 </div>
-                <div className="h-6 w-px bg-white/10" />
+                <div className="h-6 w-px bg-border" />
                 <div>
-                  <span className="text-lg font-extrabold text-text-primary block leading-none">{stats.projects}+</span>
-                  <span className="text-[10px] text-text-muted">Proyek Selesai</span>
+                  <span className="text-lg font-bold text-text-primary block leading-none">{stats.projects}+</span>
+                  <span className="text-[10px] uppercase tracking-widest text-text-muted">Proyek Selesai</span>
                 </div>
               </div>
             </motion.div>
-
           </motion.div>
 
-          {/* Right Hero Interactive IDE Window (5 Columns) */}
+          {/* Kanan — Panel Sistem (Living System) */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 32 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
             className="hidden lg:col-span-5 lg:block"
           >
-            <div className="relative group">
-              {/* Glow Aura */}
-              <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 opacity-20 blur-xl transition duration-500 group-hover:opacity-35" />
+            <div className="relative">
+              {/* Blueprint Frame */}
+              <div className="absolute -inset-2 rounded-[1.4rem] border border-dashed border-accent-primary/25 pointer-events-none" />
 
-              {/* Window Frame */}
-              <div className="surface-card relative overflow-hidden rounded-[1.6rem] border border-white/15 shadow-2xl backdrop-blur-2xl">
-                {/* Window Topbar */}
-                <div className="flex items-center justify-between border-b border-white/10 bg-slate-950/40 px-4 py-3 select-none">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-rose-500/90 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-amber-500/90 inline-block" />
-                    <span className="w-3 h-3 rounded-full bg-emerald-500/90 inline-block" />
+              <div className="surface-card relative overflow-hidden rounded-2xl">
+                {/* Panel Header */}
+                <div className="flex items-center justify-between border-b border-border bg-background-tertiary/60 px-5 py-3">
+                  <div className="flex items-center gap-2 font-mono text-xs font-semibold text-text-primary">
+                    <i className="fas fa-satellite-dish text-[10px] text-accent-primary" />
+                    ~/system-status
                   </div>
-
-                  {/* Tabs */}
-                  <div className="flex items-center rounded-lg border border-white/10 bg-black/40 p-0.5 text-xs font-mono">
-                    <button
-                      onClick={() => setActiveTab('code')}
-                      className={`px-3 py-1 rounded-md transition-all ${
-                        activeTab === 'code'
-                          ? 'bg-indigo-600 text-white font-medium shadow-sm'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      engineer.ts
-                    </button>
-                    <button
-                      onClick={() => setActiveTab('terminal')}
-                      className={`px-3 py-1 rounded-md transition-all ${
-                        activeTab === 'terminal'
-                          ? 'bg-indigo-600 text-white font-medium shadow-sm'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      build.log
-                    </button>
-                    <button
-                      onClick={() => setActiveTab('arch')}
-                      className={`px-3 py-1 rounded-md transition-all ${
-                        activeTab === 'arch'
-                          ? 'bg-indigo-600 text-white font-medium shadow-sm'
-                          : 'text-slate-400 hover:text-white'
-                      }`}
-                    >
-                      stack.json
-                    </button>
-                  </div>
-
-                  {/* Copy Button */}
-                  <button
-                    onClick={handleCopyCode}
-                    className="rounded p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
-                    title="Copy Snippet"
-                  >
-                    <i className={copied ? 'fas fa-check text-emerald-400 text-xs' : 'far fa-copy text-xs'} />
-                  </button>
-                </div>
-
-                {/* IDE Content */}
-                <div className="min-h-[320px] p-6 font-mono text-xs leading-relaxed text-slate-200">
-                  <AnimatePresence mode="wait">
-                    {activeTab === 'code' && (
-                      <motion.div
-                        key="code"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <code>
-                          <span className="text-purple-400">const</span>{' '}
-                          <span className="text-sky-300">engineer</span> = {'{'}
-                          <br />
-                          <span className="pl-4 text-slate-400">name:</span>{' '}
-                          <span className="text-emerald-300">&quot;{hero.name}&quot;</span>,
-                          <br />
-                          <span className="pl-4 text-slate-400">title:</span>{' '}
-                          <span className="text-emerald-300">&quot;Full-Stack Engineer&quot;</span>,
-                          <br />
-                          <span className="pl-4 text-slate-400">coreTech:</span> [
-                          <br />
-                          <span className="pl-8 text-amber-300">&quot;TypeScript&quot;</span>,{' '}
-                          <span className="text-amber-300">&quot;React/Next.js&quot;</span>,
-                          <br />
-                          <span className="pl-8 text-amber-300">&quot;Node.js&quot;</span>,{' '}
-                          <span className="text-amber-300">&quot;PostgreSQL&quot;</span>
-                          <br />
-                          <span className="pl-4">],</span>
-                          <br />
-                          <span className="pl-4 text-slate-400">focus:</span>{' '}
-                          <span className="text-emerald-300">&quot;High performance &amp; clean code&quot;</span>,
-                          <br />
-                          <span className="pl-4 text-slate-400">availableForHire:</span>{' '}
-                          <span className="text-indigo-400">true</span>
-                          <br />
-                          {'};'}
-                        </code>
-                      </motion.div>
-                    )}
-
-                    {activeTab === 'terminal' && (
-                      <motion.div
-                        key="terminal"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.2 }}
-                        className="space-y-2 text-slate-300"
-                      >
-                        <p className="text-slate-500"># System diagnostic check</p>
-                        <p>
-                          <span className="text-emerald-400">~/khairul-rizky</span>$ pnpm run check
-                        </p>
-                        <p className="text-emerald-400">✔ TypeScript compilation passed (0 errors)</p>
-                        <p className="text-emerald-400">✔ Unit &amp; Integration tests passed (100%)</p>
-                        <p className="text-sky-300">✔ Lighthouse Performance Score: 99/100</p>
-                        <p className="text-indigo-400">✔ Ready for production deployment</p>
-                        <p className="animate-pulse text-indigo-400">▋</p>
-                      </motion.div>
-                    )}
-
-                    {activeTab === 'arch' && (
-                      <motion.div
-                        key="arch"
-                        initial={{ opacity: 0, y: 8 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -8 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <code>
-                          {'{'}
-                          <br />
-                          <span className="pl-4 text-sky-300">&quot;architecture&quot;</span>: <span className="text-emerald-300">&quot;Serverless &amp; Microservices&quot;</span>,
-                          <br />
-                          <span className="pl-4 text-sky-300">&quot;frontend&quot;</span>: <span className="text-emerald-300">&quot;Next.js 14 / Remix / Tailwind&quot;</span>,
-                          <br />
-                          <span className="pl-4 text-sky-300">&quot;backend&quot;</span>: <span className="text-emerald-300">&quot;Node.js / Express / REST / GraphQL&quot;</span>,
-                          <br />
-                          <span className="pl-4 text-sky-300">&quot;databases&quot;</span>: <span className="text-emerald-300">&quot;PostgreSQL / MongoDB / Redis&quot;</span>,
-                          <br />
-                          <span className="pl-4 text-sky-300">&quot;devOps&quot;</span>: <span className="text-emerald-300">&quot;Docker / GitHub Actions / Vercel&quot;</span>
-                          <br />
-                          {'}'}
-                        </code>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                {/* Footer status strip */}
-                <div className="flex items-center justify-between border-t border-white/10 bg-slate-950/60 px-4 py-2.5 text-[11px] font-mono text-slate-400">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    Status: Online &amp; Working
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
+                    live · v3.0
                   </span>
-                  <span className="text-indigo-300">Padang, ID (UTC+7)</span>
+                </div>
+
+                {/* Baris Status Sistem */}
+                <div className="divide-y divide-border">
+                  {systemRows.map((row) => (
+                    <div
+                      key={row.label}
+                      className="flex items-center justify-between gap-4 px-5 py-3.5"
+                    >
+                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
+                        {row.label}
+                      </span>
+                      <span
+                        className={`flex items-center gap-2 text-right text-xs font-medium ${
+                          row.mono ? 'font-mono text-text-primary' : 'text-text-secondary'
+                        }`}
+                      >
+                        {row.live ? (
+                          <>
+                            <span className="relative flex h-2 w-2">
+                              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-secondary opacity-70" />
+                              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-secondary" />
+                            </span>
+                            <span className="text-accent-secondary font-mono">{row.value}</span>
+                          </>
+                        ) : (
+                          row.value
+                        )}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Stack Inti */}
+                <div className="border-t border-border px-5 py-4">
+                  <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-text-muted">
+                    core stack
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {['TypeScript', 'React', 'Node.js', 'PostgreSQL'].map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-border bg-background-tertiary/50 px-2.5 py-1 font-mono text-[10px] font-medium text-text-secondary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer Panel */}
+                <div className="flex items-center justify-between border-t border-border bg-background-tertiary/40 px-5 py-2.5 font-mono text-[10px] text-text-muted">
+                  <span className="flex items-center gap-1.5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent-primary" />
+                    last deploy: 2026-12
+                  </span>
+                  <span>id · {clock}</span>
                 </div>
               </div>
             </div>
           </motion.div>
-
         </div>
 
-        {/* Tech Stack Marquee / Strip */}
+        {/* Manifest Stack — strip editorial statis */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.5 }}
-          className="mt-16 pt-8 border-t border-border overflow-hidden"
+          transition={{ duration: 0.6, delay: 0.45 }}
+          className="mt-16 border-t border-border pt-8"
         >
-          <p className="text-center text-xs font-mono font-bold uppercase tracking-widest text-text-muted mb-6">
+          <p className="mb-5 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted">
             Teknologi Utama yang Digunakan
           </p>
-          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
-            <div className="animate-marquee flex gap-4 sm:gap-6 py-2">
-              {[...techStack, ...techStack].map((tech, i) => (
-                <div
-                  key={`${tech.name}-${i}`}
-                  className="surface-card flex items-center gap-2.5 rounded-xl px-4 py-2.5 backdrop-blur-md transition-all duration-300 hover:border-accent-primary hover:scale-105 shrink-0 animate-pulse-glow"
-                >
-                  <i className={`${tech.icon} ${tech.color} text-lg`} />
-                  <span className="text-xs font-semibold text-text-primary">{tech.name}</span>
-                </div>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            {techStack.map((tech) => (
+              <div
+                key={tech.name}
+                className="flex items-center gap-2 rounded-lg border border-border bg-background-card px-3.5 py-2 transition-colors hover:border-accent-primary/50"
+              >
+                <i className={`${tech.icon} ${tech.color} text-sm`} />
+                <span className="font-mono text-[11px] font-medium text-text-secondary">{tech.name}</span>
+              </div>
+            ))}
           </div>
         </motion.div>
 

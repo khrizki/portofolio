@@ -45,9 +45,9 @@ export default function Contact() {
     <section id="contact" className="section-shell relative py-28 bg-background-primary">
       {/* Ambient Glow Background FX */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-purple-600/15 rounded-full blur-[130px]" />
-        <div className="absolute bottom-10 right-0 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[140px]" />
-        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(#hsl(var(--accent-primary))_1px,transparent_1px)] [background-size:16px_16px]" />
+        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-500/10 rounded-full blur-[130px]" />
+        <div className="absolute bottom-10 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[140px]" />
+        <div className="absolute inset-0 opacity-[0.03] bg-[radial-gradient(var(--accent-primary)_1px,transparent_1px)] [background-size:16px_16px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
@@ -62,7 +62,7 @@ export default function Contact() {
         >
           {/* Badge */}
           <div className="eyebrow">
-            <i className="fas fa-paper-plane text-xs text-purple-400" />
+            <i className="fas fa-paper-plane text-xs text-accent-tertiary" />
             <span>Get In Touch</span>
           </div>
 
@@ -86,7 +86,7 @@ export default function Contact() {
             className="surface-card group relative space-y-8 overflow-hidden rounded-3xl p-8 backdrop-blur-xl lg:col-span-5"
           >
             {/* Inner Glow Decorative Effect */}
-            <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/20 transition-all duration-500" />
+            <div className="absolute -top-24 -right-24 w-48 h-48 bg-accent-tertiary/10 rounded-full blur-2xl group-hover:bg-accent-tertiary/20 transition-all duration-500" />
 
             <div>
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[11px] font-mono mb-3">
@@ -109,17 +109,17 @@ export default function Contact() {
                 className="group/item flex cursor-pointer items-center justify-between rounded-2xl border border-border bg-background-tertiary/35 p-4 transition-all duration-300 hover:border-accent-primary hover:bg-accent-primary/10"
               >
                 <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 shrink-0 group-hover/item:scale-110 transition-transform">
+                  <div className="w-11 h-11 bg-accent-tertiary/10 border border-accent-tertiary/20 rounded-xl flex items-center justify-center text-accent-tertiary shrink-0 group-hover/item:scale-110 transition-transform">
                     <i className="fas fa-envelope text-lg" />
                   </div>
                   <div>
                     <h4 className="text-text-muted text-xs font-mono uppercase tracking-wider">Email</h4>
-                    <p className="text-text-primary font-medium text-sm sm:text-base group-hover/item:text-purple-300 transition-colors">
+                    <p className="text-text-primary font-medium text-sm sm:text-base group-hover/item:text-accent-tertiary transition-colors">
                       {contact.email}
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-mono text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded-lg border border-purple-500/20 opacity-80 group-hover/item:opacity-100">
+                <span className="text-xs font-mono text-accent-tertiary bg-accent-tertiary/10 px-2.5 py-1 rounded-lg border border-accent-tertiary/20 opacity-80 group-hover/item:opacity-100">
                   {copiedEmail ? 'Copied! ✓' : 'Copy'}
                 </span>
               </div>
@@ -129,12 +129,12 @@ export default function Contact() {
                 href={`tel:${contact.phone}`}
                 className="group/item flex items-center gap-4 rounded-2xl border border-border bg-background-tertiary/35 p-4 transition-all duration-300 hover:border-accent-primary hover:bg-accent-primary/10"
               >
-                <div className="w-11 h-11 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 shrink-0 group-hover/item:scale-110 transition-transform">
+                <div className="w-11 h-11 bg-accent-tertiary/10 border border-accent-tertiary/20 rounded-xl flex items-center justify-center text-accent-tertiary shrink-0 group-hover/item:scale-110 transition-transform">
                   <i className="fas fa-phone text-lg" />
                 </div>
                 <div>
                   <h4 className="text-text-muted text-xs font-mono uppercase tracking-wider">Telepon / WhatsApp</h4>
-                  <p className="text-text-primary font-medium text-sm sm:text-base group-hover/item:text-purple-300 transition-colors">
+                  <p className="text-text-primary font-medium text-sm sm:text-base group-hover/item:text-accent-tertiary transition-colors">
                     {contact.phone}
                   </p>
                 </div>
@@ -142,7 +142,7 @@ export default function Contact() {
 
               {/* Location Tile */}
               <div className="flex items-center gap-4 rounded-2xl border border-border bg-background-tertiary/35 p-4">
-                <div className="w-11 h-11 bg-purple-500/10 border border-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 shrink-0">
+                <div className="w-11 h-11 bg-accent-tertiary/10 border border-accent-tertiary/20 rounded-xl flex items-center justify-center text-accent-tertiary shrink-0">
                   <i className="fas fa-map-marker-alt text-lg" />
                 </div>
                 <div>

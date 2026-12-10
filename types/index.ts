@@ -12,10 +12,16 @@ export interface SkillCategory {
   skills: Skill[];
 }
 
+export interface ProjectMetric {
+  value: string;
+  label: string;
+}
+
 export interface Project {
   title: string;
   description: string;
   category: 'web' | 'mobile' | 'ui';
+  year: string;
   tags: string[];
   links: {
     live?: string;
@@ -23,6 +29,11 @@ export interface Project {
     behance?: string;
   };
   icon: string;
+  problem: string;
+  solution: string;
+  impact: string;
+  metrics?: ProjectMetric[];
+  snippet?: string;
 }
 
 export interface ContactInfo {

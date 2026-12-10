@@ -38,8 +38,8 @@ export default function Projects() {
     <section id="projects" className="section-shell relative py-28 bg-background-secondary">
       {/* Background Lighting & FX */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-        <div className="absolute top-1/3 -right-20 w-[500px] h-[500px] bg-purple-600/15 rounded-full blur-[140px]" />
-        <div className="absolute bottom-10 -left-20 w-[450px] h-[450px] bg-indigo-600/15 rounded-full blur-[140px]" />
+        <div className="absolute top-1/3 -right-20 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[140px]" />
+        <div className="absolute bottom-10 -left-20 w-[450px] h-[450px] bg-blue-600/10 rounded-full blur-[140px]" />
         <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:4rem_4rem]" />
       </div>
 
@@ -55,7 +55,7 @@ export default function Projects() {
         >
           {/* Badge */}
           <div className="eyebrow">
-            <i className="fas fa-folder-open text-xs text-purple-400" />
+            <i className="fas fa-folder-open text-xs text-accent-tertiary" />
             <span>Featured Works</span>
           </div>
 
@@ -64,7 +64,7 @@ export default function Projects() {
           </h2>
 
           <p className="section-copy max-w-2xl">
-            Jelajahi berbagai proyek web, aplikasi mobile, dan desain antarmuka yang telah saya kembangkan dengan standar kualitas terbaik.
+            Setiap proyek didokumentasikan sebagai studi kasus — konteks masalah, keputusan teknis yang diambil, dan dampak nyatanya. Arahkan kursor ke kartu untuk melihat snippet arsitektur.
           </p>
         </motion.div>
 
@@ -114,17 +114,17 @@ export default function Projects() {
           </div>
         </motion.div>
 
-        {/* Projects Animated Grid */}
-        <motion.div layout className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        {/* Studi kasus — grid 2 kolom (asimetris via index genap) */}
+        <motion.div layout className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
               <motion.div
                 key={project.title}
                 layout
-                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                initial={{ opacity: 0, scale: 0.96, y: 16 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, scale: 0.96, y: 16 }}
+                transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               >
                 <ProjectCard project={project} index={index} />
               </motion.div>

@@ -29,11 +29,11 @@ export default function Button({
 
   const variants = {
     primary:
-      'bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-400 text-white shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:-translate-y-0.5 active:translate-y-0',
+      'bg-accent-primary text-white shadow-md hover:bg-accent-tertiary hover:-translate-y-0.5 active:translate-y-0',
     secondary:
       'surface-card text-text-primary hover:border-accent-primary/60 hover:-translate-y-0.5 active:translate-y-0',
     outline:
-      'border border-indigo-500/50 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20 hover:border-indigo-400 hover:-translate-y-0.5',
+      'border border-accent-primary/50 bg-accent-primary/10 text-accent-primary hover:bg-accent-primary/20 hover:border-accent-primary hover:-translate-y-0.5',
     ghost:
       'text-text-secondary hover:text-text-primary hover:bg-white/5',
   };
