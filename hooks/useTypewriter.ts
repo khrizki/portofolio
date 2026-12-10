@@ -1,9 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import Typed from 'typed.js';
 
-interface TypewriterOptions {
+export interface TypewriterOptions {
   strings: string[];
   typeSpeed?: number;
   backSpeed?: number;
@@ -16,29 +15,35 @@ interface TypewriterOptions {
 
 export function useTypewriter(options: TypewriterOptions) {
   const elementRef = useRef<HTMLElement>(null);
-  const typedRef = useRef<Typed | null>(null);
+  const typedRef = useRef<{ destroy: () => void } | null>(null);
 
   useEffect(() => {
-    if (elementRef.current && !typedRef.current) {
+    let cancelled = false;
+
+    async function init() {
+      if (!elementRef.current) return;
+      const { default: Typed } = await import('typed.js');
+      if (cancelled || !elementRef.current) return;
+
       typedRef.current = new Typed(elementRef.current, {
         strings: options.strings,
-        typeSpeed: options.typeSpeed || 100,
-        backSpeed: options.backSpeed || 50,
+        typeSpeed: options.typeSpeed || 50,
+        backSpeed: options.backSpeed || 30,
         backDelay: options.backDelay || 2000,
-        startDelay: options.startDelay || 0,
+        startDelay: options.startDelay || 500,
         loop: options.loop !== false,
         showCursor: options.showCursor !== false,
         cursorChar: options.cursorChar || '|',
       });
     }
 
-    return () => {
-      if (typedRef.current) {
-        typedRef.current.destroy();
-        typedRef.current = null;
-      }
-    };
-  }, [options]);
+    init();
 
-  return { elementRef, typed: typedRef.current };
+    return () => {
+      cancelled = true;
+      typedRef.current?.destroy();
+    };
+  }, [options.strings, options.typeSpeed, options.backSpeed, options.backDelay, options.startDelay, options.loop, options.showCursor, options.cursorChar]);
+
+  return elementRef;
 }

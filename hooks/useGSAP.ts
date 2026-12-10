@@ -1,32 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
-
-export function useGSAP() {
-  const contextRef = useRef<gsap.Context | null>(null);
-
-  useEffect(() => {
-    // Create GSAP context
-    contextRef.current = gsap.context(() => {});
-
-    // Cleanup function
-    return () => {
-      if (contextRef.current) {
-        contextRef.current.revert();
-      }
-      // Kill all ScrollTrigger instances
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, []);
-
-  return contextRef;
-}
-
-// Hook for animating counters
+// Hook for animating counters (no GSAP dependency)
 export function useCounter(end: number, duration = 2000, start = 0) {
   const [count, setCount] = useState(start);
   const [isCounting, setIsCounting] = useState(false);
@@ -66,19 +42,4 @@ export function useCounter(end: number, duration = 2000, start = 0) {
   }, [end, duration, start, isCounting]);
 
   return { count, elementRef, isCounting };
-}
-
-// Hook for GSAP timeline
-export function useGSAPTimeline() {
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (timelineRef.current) {
-        timelineRef.current.kill();
-      }
-    };
-  }, []);
-
-  return timelineRef;
 }
