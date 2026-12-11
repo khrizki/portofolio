@@ -239,7 +239,7 @@ export const projectsData: Project[] = [
 
 export const certificatesData: Certificate[] = [
   {
-    title: 'Studi Independen Bersertifikat (SIB)',
+    title: 'Magang Studi Independen Bersertifikat (MSIB)',
     issuer: 'Kampus Merdeka',
     program: 'Full-Stack Web Development',
     period: 'Angkatan 7 · 2024',
@@ -251,7 +251,7 @@ export const certificatesData: Certificate[] = [
   },
   {
     title: 'Junior Web Programmer',
-    issuer: 'Sertifikasi Platform Online',
+    issuer: 'Badan Nasional Sertifikasi Profesi (BNSP)',
     program: 'Web Development',
     period: '2024',
     description:
