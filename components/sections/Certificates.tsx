@@ -91,11 +91,11 @@ function CertificateCard({ certificate, index }: CertificateCardProps) {
         {/* Credential Link */}
         {certificate.credentialUrl && (
           <div className="mt-6 flex items-center border-t border-white/10 pt-4">
-            <a
+              <a
               href={certificate.credentialUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-bold text-text-secondary transition-colors hover:bg-accent-primary/10 hover:text-accent-primary"
+              className="link-underline inline-flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs font-bold text-text-secondary transition-colors hover:text-accent-primary"
               aria-label={`Lihat kredensial: ${certificate.title}`}
             >
               <i className="fas fa-arrow-up-right-from-square text-xs" />
@@ -134,9 +134,15 @@ export default function Certificates() {
             <span>Recognitions</span>
           </div>
 
-          <h2 className="section-heading">
+          <motion.h2
+            initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="section-heading"
+          >
             Sertifikat &amp; <span className="gradient-text">Kredensial</span>
-          </h2>
+          </motion.h2>
 
           <p className="section-copy max-w-2xl">
             Bukti kompetensi dan dedikasi saya dalam terus belajar melalui program sertifikasi resmi dan pelatihan industri.

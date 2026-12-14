@@ -1,10 +1,23 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import { portfolioData } from '@/data/portfolio';
 
 export default function Experience() {
   const { experience } = portfolioData;
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  // Garis progres timeline — terisi halus mengikuti scroll
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 0.85', 'end 0.6'],
+  });
+  const lineScale = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 24,
+    restDelta: 0.001,
+  });
 
   if (!experience || experience.length === 0) return null;
 
@@ -28,9 +41,15 @@ export default function Experience() {
                   <span>Changelog</span>
                 </div>
 
-                <h2 className="section-heading">
+                <motion.h2
+                  initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+                  whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                  className="section-heading"
+                >
                   Catatan <span className="gradient-text">Rilis</span> Karir
-                </h2>
+                </motion.h2>
 
                 <p className="section-copy">
                   Perjalanan profesional versi demi versi — setiap entri berarti peningkatan tanggung jawab, cakupan sistem, dan dampak terhadap bisnis.
@@ -54,9 +73,13 @@ export default function Experience() {
           </div>
 
           {/* Kanan — Entri Changelog */}
-          <div className="relative lg:col-span-8">
-            {/* Garis aturan vertikal */}
+          <div ref={timelineRef} className="relative lg:col-span-8">
+            {/* Garis aturan vertikal — track statis + progres scroll */}
             <div className="absolute left-[7px] top-2 bottom-2 w-px bg-border" />
+            <motion.div
+              style={{ scaleY: lineScale }}
+              className="absolute left-[7px] top-2 bottom-2 w-px origin-top bg-gradient-to-b from-accent-primary via-accent-tertiary to-accent-primary/20"
+            />
 
             <div className="space-y-8">
               {experience.map((item, index) => (
@@ -69,9 +92,15 @@ export default function Experience() {
                   className="relative pl-10"
                 >
                   {/* Penanda commit */}
-                  <span className="absolute left-0 top-2 grid h-[15px] w-[15px] place-items-center rounded-full border-2 border-accent-primary bg-background-primary">
+                  <motion.span
+                    initial={{ scale: 0.4, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 22 }}
+                    className="absolute left-0 top-2 grid h-[15px] w-[15px] place-items-center rounded-full border-2 border-accent-primary bg-background-primary shadow-[0_0_12px_rgba(59,130,246,0.35)]"
+                  >
                     <span className="h-1 w-1 rounded-full bg-accent-primary" />
-                  </span>
+                  </motion.span>
 
                   <div className="surface-card group rounded-2xl p-6 sm:p-7">
                     {/* Baris meta ala git log */}

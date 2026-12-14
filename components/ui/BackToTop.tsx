@@ -33,7 +33,7 @@ export default function BackToTop() {
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.95 }}
           onClick={scrollToTop}
-          className="fixed bottom-24 right-6 w-12 h-12 bg-accent-primary text-white rounded-xl shadow-lg flex items-center justify-center z-40 hover:bg-accent-secondary transition-colors"
+          className="fixed bottom-6 right-6 w-12 h-12 bg-accent-primary text-white rounded-xl shadow-lg flex items-center justify-center z-40 hover:bg-accent-secondary transition-colors"
           aria-label="Back to top"
         >
           <i className="fas fa-arrow-up" />

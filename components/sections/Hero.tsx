@@ -69,7 +69,7 @@ export default function Hero() {
               className="flex items-center gap-5"
             >
               <div className="relative shrink-0">
-                <div className="absolute -inset-1 rounded-full border border-dashed border-accent-primary/40" />
+                <div className="absolute -inset-1 rounded-full border border-dashed border-accent-primary/40 animate-spin-slower" />
                 {hero.photo && !photoError ? (
                   <motion.img
                     src={hero.photo}

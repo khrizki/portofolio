@@ -59,9 +59,15 @@ export default function Projects() {
             <span>Featured Works</span>
           </div>
 
-          <h2 className="section-heading">
+          <motion.h2
+            initial={{ opacity: 0, y: 14, filter: 'blur(8px)' }}
+            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="section-heading"
+          >
             Portofolio <span className="gradient-text">Proyek</span>
-          </h2>
+          </motion.h2>
 
           <p className="section-copy max-w-2xl">
             Setiap proyek didokumentasikan sebagai studi kasus — konteks masalah, keputusan teknis yang diambil, dan dampak nyatanya. Arahkan kursor ke kartu untuk melihat snippet arsitektur.
@@ -169,7 +175,7 @@ export default function Projects() {
               href="https://github.com/khrizki"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-accent-primary transition-colors hover:text-accent-secondary"
+              className="link-underline inline-flex items-center gap-2 text-xs font-semibold text-accent-primary transition-colors hover:text-accent-secondary"
             >
               <span>Lihat GitHub</span>
               <i className="fas fa-arrow-right text-xs" />

@@ -153,6 +153,7 @@
 
   /* Kartu kertas editorial: datar, hairline border, bayangan rendah */
   .surface-card {
+    position: relative;
     background: color-mix(in srgb, var(--bg-card) 96%, transparent);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-sm);
@@ -161,6 +162,44 @@
   .surface-card:hover {
     border-color: var(--border-hover);
     box-shadow: var(--shadow-glow), var(--shadow-md);
+  }
+
+  /* Hairline aksen 1px di tepi atas kartu — tumbuh dari tengah saat hover */
+  .surface-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--accent-primary) 55%, transparent),
+      transparent
+    );
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .surface-card:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Garis bawah tipis yang menyapu saat hover untuk link teks */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    padding-bottom: 2px;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
   }
 
   .section-heading {
@@ -228,6 +267,9 @@
   .animate-spin-slow {
     animation: spin 15s linear infinite;
   }
+  .animate-spin-slower {
+    animation: spinSlow 36s linear infinite;
+  }
   .animate-bounce-subtle {
     animation: bounceSubtle 3s ease-in-out infinite;
   }
@@ -293,6 +335,14 @@
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(30px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
   }
   @keyframes blink {
     0%, 100% { opacity: 1; }
