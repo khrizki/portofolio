@@ -9,6 +9,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import BackToTop from '../components/ui/BackToTop';
 import ScrollProgress from '../components/ui/ScrollProgress';
+import ChatAssistant from '../components/ui/ChatAssistant';
 import { initAOS } from '../lib/utils';
 
 export default function LayoutClient({
@@ -92,6 +93,7 @@ export default function LayoutClient({
       <main className="relative">{children}</main>
 
       <BackToTop />
+      <ChatAssistant />
 
       <Footer />
     </ThemeProvider>

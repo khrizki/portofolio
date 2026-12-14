@@ -261,7 +261,7 @@ export default function Hero() {
           </motion.div>
         </div>
 
-        {/* Manifest Stack — strip editorial statis */}
+        {/* Manifest Stack — strip teknologi bergulir (marquee) */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
@@ -271,16 +271,26 @@ export default function Hero() {
           <p className="mb-5 text-center font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-text-muted">
             Teknologi Utama yang Digunakan
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-2.5">
-            {techStack.map((tech) => (
-              <div
-                key={tech.name}
-                className="flex items-center gap-2 rounded-lg border border-border bg-background-card px-3.5 py-2 transition-colors hover:border-accent-primary/50"
-              >
-                <i className={`${tech.icon} ${tech.color} text-sm`} />
-                <span className="font-mono text-[11px] font-medium text-text-secondary">{tech.name}</span>
-              </div>
-            ))}
+          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+            <div className="animate-marquee items-center">
+              {[techStack, techStack].map((stack, copy) => (
+                <div
+                  key={copy}
+                  aria-hidden={copy > 0}
+                  className="flex items-center gap-2.5 pr-2.5"
+                >
+                  {stack.map((tech) => (
+                    <div
+                      key={tech.name}
+                      className="flex shrink-0 items-center gap-2 rounded-lg border border-border bg-background-card px-3.5 py-2 transition-colors hover:border-accent-primary/50"
+                    >
+                      <i className={`${tech.icon} ${tech.color} text-sm`} />
+                      <span className="font-mono text-[11px] font-medium text-text-secondary">{tech.name}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
 
