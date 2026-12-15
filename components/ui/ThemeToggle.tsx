@@ -1,14 +1,32 @@
 'use client';
 
+import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '~/hooks/useTheme';
 
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  const handleToggle = () => {
+    // Titik asal animasi "cahaya menyebar": pusat tombol toggle.
+    // getBoundingClientRect dipakai agar berlaku juga saat diaktifkan
+    // lewat keyboard, bukan hanya klik mouse.
+    let origin: { x: number; y: number } | undefined;
+    if (buttonRef.current) {
+      const rect = buttonRef.current.getBoundingClientRect();
+      origin = {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      };
+    }
+    toggleTheme(origin);
+  };
 
   return (
     <motion.button
-      onClick={toggleTheme}
+      ref={buttonRef}
+      onClick={handleToggle}
       className="relative w-14 h-7 rounded-full bg-background-card border border-border cursor-pointer overflow-hidden"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}

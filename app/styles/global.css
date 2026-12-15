@@ -19,6 +19,8 @@
   --text-primary: #e2e8f0;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
+  /* Teks item nav aktif (di atas pill accent): putih di dark mode */
+  --nav-active-text: #ffffff;
   --accent-primary: #3b82f6;
   --accent-secondary: #10b981;
   --accent-tertiary: #0ea5e9;
@@ -44,6 +46,8 @@
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
+  /* Teks nav aktif memakai warna accent agar terbaca di atas pill terang */
+  --nav-active-text: #2563eb;
   --accent-primary: #2563eb;
   --accent-secondary: #059669;
   --accent-tertiary: #0284c7;
@@ -348,6 +352,27 @@
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
   }
+}
+
+/* ==========================================================================
+   View Transition — efek cahaya menyebar saat ganti tema
+   Logika animasinya ada di hooks/useTheme.tsx (View Transitions API).
+   Di sini cross-fade default browser dimatikan supaya snapshot tema baru
+   benar-benar "terkuak" oleh lingkaran clip-path yang mengembang dari
+   tombol toggle, bukan sekadar fade.
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Snapshot lama di bawah, snapshot baru di atas (terkuak via clip-path) */
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 .preloader-overlay {

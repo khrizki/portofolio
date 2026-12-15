@@ -99,7 +99,9 @@ export default function Navbar() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`relative px-4 py-2 text-xs font-semibold tracking-wide transition-colors duration-200 select-none ${
-                    isActive ? 'text-white' : 'text-text-secondary hover:text-text-primary'
+                    isActive
+                      ? 'text-[color:var(--nav-active-text)]'
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
                   {isActive && (
