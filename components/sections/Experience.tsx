@@ -22,7 +22,7 @@ export default function Experience() {
   if (!experience || experience.length === 0) return null;
 
   return (
-    <section id="experience" className="section-shell relative py-28 bg-background-primary overflow-hidden">
+    <section id="experience" className="section-shell relative py-28 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
 

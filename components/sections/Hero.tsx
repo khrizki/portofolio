@@ -50,7 +50,7 @@ export default function Hero() {
   ];
 
   return (
-    <section id="home" className="section-shell relative flex min-h-screen items-center bg-background-primary pb-20 pt-28 lg:pt-36">
+    <section id="home" className="section-shell relative flex min-h-screen items-center pb-20 pt-28 lg:pt-36">
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
 

@@ -12,10 +12,6 @@ export function smoothScrollTo(elementId: string, offset = 70): void {
   }
 }
 
-export function formatPhoneNumber(phone: string): string {
-  return phone.replace(/(\+62)\s?(\d{3})\s?(\d{4})\s?(\d{4})/, '$1 $2 $3 $4');
-}
-
 export function debounce<T extends (...args: any[]) => any>(
   func: T,
   wait: number

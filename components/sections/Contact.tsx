@@ -42,7 +42,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-shell relative py-28 bg-background-primary">
+    <section id="contact" className="section-shell relative py-28">
       {/* Ambient Glow Background FX */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-500/10 rounded-full blur-[130px]" />
@@ -129,22 +129,6 @@ export default function Contact() {
                   {copiedEmail ? 'Copied! ✓' : 'Copy'}
                 </span>
               </div>
-
-              {/* Phone Tile */}
-              <a
-                href={`tel:${contact.phone}`}
-                className="group/item flex items-center gap-4 rounded-2xl border border-border bg-background-tertiary/35 p-4 transition-all duration-300 hover:border-accent-primary hover:bg-accent-primary/10"
-              >
-                <div className="w-11 h-11 bg-accent-tertiary/10 border border-accent-tertiary/20 rounded-xl flex items-center justify-center text-accent-tertiary shrink-0 group-hover/item:scale-110 transition-transform">
-                  <i className="fas fa-phone text-lg" />
-                </div>
-                <div>
-                  <h4 className="text-text-muted text-xs font-mono uppercase tracking-wider">Telepon / WhatsApp</h4>
-                  <p className="text-text-primary font-medium text-sm sm:text-base group-hover/item:text-accent-tertiary transition-colors">
-                    {contact.phone}
-                  </p>
-                </div>
-              </a>
 
               {/* Location Tile */}
               <div className="flex items-center gap-4 rounded-2xl border border-border bg-background-tertiary/35 p-4">

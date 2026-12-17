@@ -60,7 +60,7 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="section-shell relative py-28 bg-background-primary">
+    <section id="skills" className="section-shell relative py-28">
       {/* Background Lighting / Ambient Glow */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-500/10 rounded-full blur-[120px]" />

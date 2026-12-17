@@ -112,7 +112,7 @@ export default function Certificates() {
   if (!certificatesData || certificatesData.length === 0) return null;
 
   return (
-    <section id="certificates" className="section-shell relative py-28 bg-background-primary overflow-hidden">
+    <section id="certificates" className="section-shell relative py-28 overflow-hidden">
       {/* Background FX */}
       <div className="absolute inset-0 pointer-events-none -z-10">
         <div className="absolute top-1/4 left-10 w-96 h-96 bg-blue-600/10 rounded-full blur-[140px]" />

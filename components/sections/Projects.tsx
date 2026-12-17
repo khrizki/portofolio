@@ -35,7 +35,7 @@ export default function Projects() {
   }, [activeFilter]);
 
   return (
-    <section id="projects" className="section-shell relative py-28 bg-background-secondary">
+    <section id="projects" className="section-shell relative py-28 bg-[color-mix(in_srgb,var(--bg-secondary)_75%,transparent)]">
       {/* Background Lighting & FX */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute top-1/3 -right-20 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[140px]" />
@@ -131,6 +131,7 @@ export default function Projects() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96, y: 16 }}
                 transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                style={{ perspective: 1400 }}
               >
                 <ProjectCard project={project} index={index} />
               </motion.div>

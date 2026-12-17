@@ -14,7 +14,7 @@ export default function About() {
   const clients = useCounter(stats.clients);
 
   return (
-    <section id="about" className="section-shell relative py-28 bg-background-secondary">
+    <section id="about" className="section-shell relative py-28 bg-[color-mix(in_srgb,var(--bg-secondary)_75%,transparent)]">
       {/* Background Lighting & FX */}
       <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
         <div className="absolute top-1/3 -left-20 w-[450px] h-[450px] bg-sky-500/10 rounded-full blur-[140px]" />

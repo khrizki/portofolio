@@ -7,6 +7,7 @@ import { ThemeProvider } from '../hooks/useTheme';
 import Preloader from '../components/layout/Preloader';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import Hero3D from '../components/three/Hero3D';
 import BackToTop from '../components/ui/BackToTop';
 import ScrollProgress from '../components/ui/ScrollProgress';
 import { initAOS } from '../lib/utils';
@@ -88,6 +89,10 @@ export default function LayoutClient({
       </AnimatePresence>
 
       <Navbar />
+
+      {/* Latar 3D "Living System" — fixed di viewport, tampil di
+          belakang seluruh halaman dan tidak ikut bergerak saat scroll */}
+      <Hero3D />
 
       <main className="relative">{children}</main>
 

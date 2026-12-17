@@ -44,7 +44,6 @@ export const portfolioData: PortfolioData = {
   ],
   contact: {
     email: 'khrizki95@gmail.com',
-    phone: '+62 813 6400 8139',
     location: 'Padang, Sumatera Barat, Indonesia (Open to Remote)',
   },
   social: [

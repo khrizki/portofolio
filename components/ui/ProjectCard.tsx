@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { motion } from 'framer-motion';
+import { useMemo, useState } from 'react';
+import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Project } from '@/types';
 
 interface ProjectCardProps {
@@ -30,6 +30,44 @@ const caseBlocks = [
 export default function ProjectCard({ project, index }: ProjectCardProps) {
   const [snippetOpen, setSnippetOpen] = useState(false);
 
+  /* Efek tilt 3D — hanya aktif pada perangkat dengan pointer presisi
+     dan saat pengguna tidak meminta motion minimal. */
+  const tiltEnabled = useMemo(
+    () =>
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+    []
+  );
+
+  const pointerX = useMotionValue(0.5);
+  const pointerY = useMotionValue(0.5);
+
+  const rotateX = useSpring(useTransform(pointerY, [0, 1], [5.5, -5.5]), {
+    stiffness: 320,
+    damping: 26,
+  });
+  const rotateY = useSpring(useTransform(pointerX, [0, 1], [-5.5, 5.5]), {
+    stiffness: 320,
+    damping: 26,
+  });
+
+  const glareX = useTransform(pointerX, [0, 1], ['0%', '100%']);
+  const glareY = useTransform(pointerY, [0, 1], ['0%', '100%']);
+  const glare = useMotionTemplate`radial-gradient(460px circle at ${glareX} ${glareY}, color-mix(in srgb, var(--accent-tertiary) 13%, transparent), transparent 65%)`;
+
+  const handleMouseMove = (event: React.MouseEvent<HTMLElement>) => {
+    if (!tiltEnabled) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set((event.clientX - rect.left) / rect.width);
+    pointerY.set((event.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseLeave = () => {
+    pointerX.set(0.5);
+    pointerY.set(0.5);
+  };
+
   const links = [
     project.links.live && { href: project.links.live, icon: 'fas fa-arrow-up-right-from-square', label: 'Live' },
     project.links.github && { href: project.links.github, icon: 'fab fa-github', label: 'Source' },
@@ -43,7 +81,12 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.35, delay: Math.min(index, 2) * 0.08 }}
       onMouseEnter={() => setSnippetOpen(true)}
-      onMouseLeave={() => setSnippetOpen(false)}
+      onMouseLeave={() => {
+        setSnippetOpen(false);
+        handleMouseLeave();
+      }}
+      onMouseMove={handleMouseMove}
+      style={tiltEnabled ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
       className="surface-card group relative flex h-full flex-col overflow-hidden rounded-2xl"
       data-category={project.category}
     >
@@ -173,6 +216,15 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
           ))}
         </div>
       </div>
+
+      {/* Kilau cahaya 3D mengikuti kursor */}
+      {tiltEnabled && (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+          style={{ backgroundImage: glare }}
+        />
+      )}
     </motion.article>
   );
 }
