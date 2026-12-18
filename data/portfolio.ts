@@ -21,26 +21,26 @@ export const portfolioData: PortfolioData = {
   },
   experience: [
     {
-      period: '2023 - Present',
-      role: 'Senior Software Engineer',
-      company: 'Tech Solutions Corp',
+      period: '2025 - Present',
+      role: 'Software Engineer',
+      company: 'Dinas Komunikasi dan Informatika Kota Padang',
       description: 'Memimpin arsitektur microservices dan frontend web skala enterprise. Mengoptimalkan pipeline CI/CD serta performa query database yang meningkatkan efisiensi load time hingga 42%.',
-      technologies: ['React', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker'],
+      technologies: ['React', 'Next.js', 'Vue.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'Flutter'],
     },
-    {
-      period: '2021 - 2023',
-      role: 'Full-Stack Developer',
-      company: 'Digital Innovate ID',
-      description: 'Mengembangkan aplikasi e-commerce & SaaS terintegrasi payment gateway (Midtrans/Stripe), RESTful APIs & WebSocket real-time untuk klien skala nasional dan internasional.',
-      technologies: ['JavaScript', 'React', 'Express.js', 'MongoDB', 'TailwindCSS', 'AWS'],
-    },
-    {
-      period: '2020 - 2021',
-      role: 'Frontend Developer (Intern)',
-      company: 'CodeCraft Studio',
-      description: 'Membangun komponen UI responsif berbasis design system Figma, memastikan aksesibilitas (a11y), cross-browser compatibility, dan animasi interaktif yang seamless.',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Figma', 'Git'],
-    },
+    // {
+    //   period: '2021 - 2023',
+    //   role: 'Full-Stack Developer',
+    //   company: 'Digital Innovate ID',
+    //   description: 'Mengembangkan aplikasi e-commerce & SaaS terintegrasi payment gateway (Midtrans/Stripe), RESTful APIs & WebSocket real-time untuk klien skala nasional dan internasional.',
+    //   technologies: ['JavaScript', 'React', 'Express.js', 'MongoDB', 'TailwindCSS', 'AWS'],
+    // },
+    // {
+    //   period: '2020 - 2021',
+    //   role: 'Frontend Developer (Intern)',
+    //   company: 'CodeCraft Studio',
+    //   description: 'Membangun komponen UI responsif berbasis design system Figma, memastikan aksesibilitas (a11y), cross-browser compatibility, dan animasi interaktif yang seamless.',
+    //   technologies: ['HTML5', 'CSS3', 'JavaScript', 'React', 'Figma', 'Git'],
+    // },
   ],
   contact: {
     email: 'khrizki95@gmail.com',
@@ -95,7 +95,7 @@ export const skillsData: SkillCategory[] = [
     skills: [
       { name: 'Git & GitHub Actions', level: 92, icon: 'fab fa-git-alt' },
       { name: 'Docker & Containers', level: 80, icon: 'fab fa-docker' },
-      { name: 'AWS & Cloud Services', level: 78, icon: 'fas fa-cloud' },
+      { name: 'Cloud Services', level: 78, icon: 'fas fa-cloud' },
       { name: 'Figma & Design Systems', level: 88, icon: 'fab fa-figma' },
     ],
   },

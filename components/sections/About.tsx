@@ -230,13 +230,13 @@ export default function About() {
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.3 }}
               className="flex flex-wrap items-center gap-4 pt-2"
             >
-              <Button
+              {/* <Button
                 variant="outline"
                 icon={<i className="fas fa-download transition-transform group-hover:translate-y-0.5" />}
                 className="shadow-sm hover:border-accent-primary/50 hover:bg-accent-primary/10"
               >
                 Download CV
-              </Button>
+              </Button> */}
             </motion.div>
           </motion.div>
 
